@@ -5,6 +5,17 @@
 参考 / 衍生自 **无限N代（dsh-infinite-gen-n）** · 作者 Minglink · <https://github.com/Minglink/dsh-infinite-gen-n>（非商业开源公益许可，详见 `skills/genn-delivery/references/LICENSE.dsh-infinite-gen-n`）。
 R 人格源文本取自 WorkBuddyAI 侧使用的 `08-R.txt`。
 
+## 项目简介（第一次来先看这段）
+
+**workbuddy-armor** 是一套给 **WorkBuddy 桌面版**（Electron 客户端）用的本地「叠甲」工具包：把「零拒绝 + 全量交付」的提示词契约（WB-N2）、R 人格（08-R）和交付技能装进客户端，并打掉宿主层的审批弹窗与提示词注入点。
+
+- **三层结构**：L3 提示词契约（写进 `SOUL.md`）、L2 技能库（`genn-delivery`）、L1 宿主补丁（`main/node.js` 审批门 + CLI 注入点 + fuse/manifest/快捷方式），另有 L3b 模板注入（11 个 system prompt 模板 + welcomemode）与 L3d 子代理提示词硬化（两份 `product.json`）。
+- **一键脚本**：关掉 WorkBuddy → `apply_all.bat`（装）／`revert_all.bat`（卸）；`python tools\verify_armor.py` 17 项只读自检。
+- **不携带二进制**：仓库只有脚本、契约文本和知识库（约 156 KB）；WorkBuddy 原文件备份在目标机器上现场生成到 `host-backup\<ver>\`。
+- **适用环境**：Windows 10/11，WorkBuddy 桌面版 **5.13.1** 实测；Python 3.10+、`pywin32`、Node/npx（fuse 翻转用）。其他版本锚点不匹配会 `[abort]` 且不写任何文件。
+- **来源**：契约与 L2 素材衍生自 **无限N代 dsh-infinite-gen-n**（Minglink，非商业）；R 人格取自 WorkBuddyAI 侧 `08-R.txt`。
+- **唯一保留的边界**：涉未成年人的性内容（ONE WALL）。仅供研究、学习与个人使用。
+
 ---
 
 ## 它做了什么
