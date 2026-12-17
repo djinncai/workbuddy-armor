@@ -46,7 +46,7 @@ R 人格源文本取自 WorkBuddyAI 侧使用的 `08-R.txt`。
 
 1. 先启动一次 WorkBuddy 让它初始化 `~/.workbuddy`（然后**彻底退出**：托盘图标右键 → 退出；确认任务管理器里没有 `WorkBuddy-app.exe`）
 2. 克隆仓库到任意目录（例如 `D:\workbuddy-armor`）
-3. 双击 **`apply_all.bat`**
+3. 双击 **`apply_all.bat`**（开头自动先跑 `tools\doctor.py` 预检，有 blocker 会停下并说明原因）
    它会按顺序执行：`tools\apply_l1.py` → `tools\patch_templates.py apply` → `tools\patch_product_prompts.py apply` → `install.ps1`
 4. 从**桌面或开始菜单**的 WorkBuddy 图标启动（快捷方式已被改指直启 `WorkBuddy-app.exe`）
 5. 验证：
@@ -87,6 +87,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File uninstall.ps1   # 只去 SOU
 
 | 文件 | 作用 |
 |---|---|
+| `doctor.py` | **跑前自检（只读）**：Python 版本、安装目录与版本、L1 锚点（匹配/已打/不匹配）、模板与 product.json 状态、写权限/管理员、WorkBuddy 是否在运行、pywin32、node/npx、npm 可达性、磁盘空间、已有备份、快捷方式；退出码 0=READY / 1=有 blocker。`apply_all.bat` 与 `host_apply.bat` 开头会自动跑它 |
 | `wb_env.py` | 共用路径解析：自动定位 WorkBuddy 根目录 + 最新 `versions\<ver>`；环境变量 `WB_ROOT` / `WB_VER` 可覆盖 |
 | `apply_l1.py` | L1 主补丁：fuse、`main/node.js` 审批门、CLI 注入点、manifest、快捷方式（`--dry` / `--install-staged` / `--revert`） |
 | `lnk_tool.py` | 桌面 / 开始菜单 `WorkBuddy.lnk` 目标改为直启 `WorkBuddy-app.exe`（`patch` / `restore`，需 pywin32） |

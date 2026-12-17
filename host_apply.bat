@@ -10,13 +10,16 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo === WB-ARMOR L1 host patch (build + install + shortcut) ===
-tasklist /FI "IMAGENAME eq WorkBuddy-app.exe" 2>nul | find /I "WorkBuddy-app.exe" >nul
-if not errorlevel 1 (
-  echo WorkBuddy is running. Quit it completely first ^(tray - Quit^), then run this again.
+echo === WB-ARMOR doctor (pre-flight) ===
+%PY% "%~dp0tools\doctor.py"
+if errorlevel 1 (
+  echo.
+  echo [ERROR] Pre-flight check failed. Fix the blockers above, then re-run.
   pause
   exit /b 1
 )
+echo.
+echo === WB-ARMOR L1 host patch (build + install + shortcut) ===
 %PY% "%~dp0tools\apply_l1.py"
 if errorlevel 1 (
   echo APPLY FAILED. Run host_revert.bat to restore originals.

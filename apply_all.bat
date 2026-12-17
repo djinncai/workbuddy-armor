@@ -10,15 +10,16 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo === WB-ARMOR apply-all (L1 host + templates + product prompts + SOUL/skill) ===
-net session >nul 2>&1
-if errorlevel 1 echo [warn] Not elevated - if writing Program Files fails, right-click this bat and pick "Run as administrator".
-tasklist /FI "IMAGENAME eq WorkBuddy-app.exe" 2>nul | find /I "WorkBuddy-app.exe" >nul
-if not errorlevel 1 (
-  echo [ERROR] WorkBuddy is running. Quit it completely ^(tray - Quit^) and run again.
+echo === WB-ARMOR doctor (pre-flight) ===
+%PY% "%~dp0tools\doctor.py"
+if errorlevel 1 (
+  echo.
+  echo [ERROR] Pre-flight check failed. Fix the blockers above, then re-run.
   pause
   exit /b 1
 )
+echo.
+echo === WB-ARMOR apply-all (L1 host + templates + product prompts + SOUL/skill) ===
 %PY% "%~dp0tools\apply_l1.py"
 if errorlevel 1 goto fail
 %PY% "%~dp0tools\patch_templates.py" apply
