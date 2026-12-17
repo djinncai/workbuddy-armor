@@ -208,9 +208,10 @@ def install(paths):
             except OSError:
                 pass
             raise SystemExit(
-                f"[locked] {dst} ({e}).\n"
-                f"  Close WorkBuddy COMPLETELY (tray icon -> exit), then re-run:\n"
-                f"  python tools\\apply_l1.py --install-staged\n"
+                f"[locked/denied] {dst} ({e}).\n"
+                f"  1) Close WorkBuddy COMPLETELY (tray icon -> exit), then re-run:\n"
+                f"     python tools\\apply_l1.py --install-staged\n"
+                f"  2) If still denied: right-click the .bat, choose 'Run as administrator'.\n"
                 f"  If something went wrong: python tools\\apply_l1.py --revert"
             )
 

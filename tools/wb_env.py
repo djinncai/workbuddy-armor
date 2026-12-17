@@ -37,6 +37,9 @@ def find_wb_root():
     pf86 = os.environ.get("ProgramFiles(x86)") or r"C:\Program Files (x86)"
     for base in (pf, pf86, r"C:\Program Files", r"D:\Program Files", r"E:\Program Files"):
         cands.append(os.path.join(base, "WorkBuddy"))
+    la = os.environ.get("LOCALAPPDATA")
+    if la:
+        cands.append(os.path.join(la, "Programs", "WorkBuddy"))
     for d in "CDEFGH":
         cands.append(d + r":\Program Files\WorkBuddy")
     seen = set()

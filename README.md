@@ -101,6 +101,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File uninstall.ps1   # 只去 SOU
 
 ---
 
+## 分享给别人前要讲清的 5 件事
+
+1. **必须是 5.13.1 或锚点仍匹配的版本**。不同版本的 `main/node.js` / CLI 锚点会对不上，`apply_l1.py` 会 `[abort]` 且不写任何文件——属于安全失败，需要有人按新版本更新锚点（在 `tools/apply_l1.py` 顶部 `OLD_GATE` / `OLD_INJ`）。
+2. **需要管理员权限**：补丁要写 `C://Program Files\WorkBuddy\...`；`apply_all.bat` 检测到非提权会提醒，右键「以管理员身份运行」即可。
+3. **需要 Python 3.10+（`python` 或 `py -3` 能跑）、`pip install pywin32`、能联网的 `npx`**（首次翻 fuse 要下载 `@electron/fuses`）。缺任何一项都会在对应步骤给出明确报错。
+4. **装之前必须彻底退出 WorkBuddy**（托盘退出，不是关窗口）；装完从**桌面/开始菜单的 WorkBuddy 图标**启动（快捷方式已被改成直启 `WorkBuddy-app.exe`，绕开 launcher 校验）。
+5. **只影响本地提示词与宿主层**：云端网关 / 模型自身的对齐不在本地文件范围内；升级 WorkBuddy 后重跑一次 `apply_all.bat` 即可。
+
 ## 版本兼容与升级
 
 - 安装目录与版本自动探测：`<root>\versions\<最高版本>`（必须有 `WorkBuddy-app.exe` + `resources\app.asar`）。
