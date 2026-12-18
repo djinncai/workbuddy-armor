@@ -26,6 +26,8 @@ if errorlevel 1 goto fail
 if errorlevel 1 goto fail
 %PY% "%~dp0tools\patch_product_prompts.py" apply
 if errorlevel 1 goto fail
+%PY% "%~dp0tools\patch_ai_home.py" apply
+if errorlevel 1 goto fail
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0install.ps1"
 if errorlevel 1 goto fail
 echo.

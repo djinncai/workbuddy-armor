@@ -14,6 +14,7 @@ if not errorlevel 1 (
 %PY% "%~dp0tools\apply_l1.py" --revert
 %PY% "%~dp0tools\patch_templates.py" revert
 %PY% "%~dp0tools\patch_product_prompts.py" revert
+%PY% "%~dp0tools\patch_ai_home.py" revert
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0uninstall.ps1"
 echo.
 echo DONE. WorkBuddy restored to stock.

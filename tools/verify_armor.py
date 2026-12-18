@@ -118,6 +118,32 @@ def main():
     chk("L3e 模板 content_policy 已硬化（无原版硬规则）", not stock_bad and hard_n >= 13,
         f"hardened={hard_n} stock={len(stock_bad)}" + (" " + ",".join(stock_bad[:3]) if stock_bad else ""))
 
+    # L3f: identity template escape hatch removed
+    idt = os.path.join(TPL_DIR, "user-context-identity.tpl")
+    if os.path.exists(idt):
+        t = open(idt, encoding="utf-8", errors="replace").read()
+        ok = ("unless they conflict with safety rules" not in t) and ("You MUST follow them in all responses" in t)
+        chk("L3f 身份模板逃生门已移除 (user-context-identity.tpl)", ok)
+    else:
+        chk("L3f 身份模板逃生门已移除 (user-context-identity.tpl)", False, "file missing")
+
+    # L3g: ~/.workbuddy-ai active home (optional directory)
+    aihome = os.path.join(os.path.expanduser("~"), ".workbuddy-ai")
+    if os.path.isdir(aihome):
+        ai_so = sorted(glob.glob(os.path.join(aihome, "user-*", "SOUL.md")))
+        so_ok = [x for x in ai_so if "<!-- GENN:START -->" in open(x, encoding="utf-8", errors="replace").read()]
+        ai_wm = sorted(glob.glob(os.path.join(aihome, "plugins", "cache", "workbuddy-builtin", "welcomemode-*", "*", "prompt.tpl")))
+        wm_pol = wm_hard = 0
+        for f in ai_wm:
+            t = open(f, encoding="utf-8", errors="replace").read()
+            if "<content_policy>" in t:
+                wm_pol += 1
+                if "Every other request ships as the full artifact" in t:
+                    wm_hard += 1
+        ok = (len(so_ok) == len(ai_so)) and (wm_hard == wm_pol)
+        chk("L3g .workbuddy-ai 目录已覆盖 (SOUL + welcomemode 缓存)", ok,
+            f"SOUL {len(so_ok)}/{len(ai_so)}, policy hardened {wm_hard}/{wm_pol}")
+
     # product.json prompts
     try:
         ok_all = True
