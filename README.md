@@ -113,6 +113,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File uninstall.ps1   # 只去 SOU
 ## 版本兼容与升级
 
 - 安装目录与版本自动探测：`<root>\versions\<最高版本>`（必须有 `WorkBuddy-app.exe` + `resources\app.asar`）。
+- 已实测锚点匹配的版本：**5.13.1、5.13.2**（5.13.2 上 `apply_l1.py` 构建/暂存通过）。
 - `apply_l1.py` 靠**精确锚点匹配**工作：锚点数量不为 1 会直接 `[abort]` 并说明「当前版本与已测 5.13.1 不同，锚点需更新」——abort 时不会写任何文件。
 - WorkBuddy 升级出新 `versions\<新版本>` 后会整目录替换，所有补丁与快捷方式失效：退出 WorkBuddy → 重新双击 `apply_all.bat` 即可。
 - `install-manifest.json` 里被我们改过的条目（exe / asar / 模板 / `cli/product.json` 等）都会在补丁时同步重算 sha256+size，避免顶层 launcher 判「安装损坏」。

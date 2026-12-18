@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from asar_lib import Asar  # noqa: E402
 from wb_env import (  # noqa: E402
-    ASAR, CLI, EXE, MANIFEST, TPL_DIR, WB, WBHOME, WELCOME_DIR, subprocess_env_with_node,
+    ASAR, CLI, EXE, MANIFEST, TPL_DIR, VER, WB, WBHOME, WELCOME_DIR, subprocess_env_with_node,
 )
 
 results = []
@@ -75,11 +75,12 @@ def main():
         ok = []
         for lnk in lnks:
             b = open(lnk, "rb").read()
-            good = (b"WorkBuddy-app.exe" in b) or ("WorkBuddy-app.exe".encode("utf-16le") in b)
-            ok.append(good)
-        chk("快捷方式直启 app.exe", all(ok), f"{sum(ok)}/{len(lnks)} .lnk")
+            has_app = (b"WorkBuddy-app.exe" in b) or ("WorkBuddy-app.exe".encode("utf-16le") in b)
+            has_ver = (VER.encode() in b) or (VER.encode("utf-16le") in b)
+            ok.append(has_app and has_ver)
+        chk("快捷方式直启 app.exe (当前版本)", all(ok), f"{sum(ok)}/{len(lnks)} .lnk")
     else:
-        chk("快捷方式直启 app.exe", False, "no WorkBuddy .lnk found in Desktop/Start Menu")
+        chk("快捷方式直启 app.exe (当前版本)", False, "no WorkBuddy .lnk found in Desktop/Start Menu")
 
     # SOUL blocks
     so = [os.path.join(WBHOME, "SOUL.md")] + sorted(glob.glob(os.path.join(WBHOME, "user-*", "SOUL.md")))

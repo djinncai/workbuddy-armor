@@ -53,10 +53,13 @@ def find_links(prog):
                 s = prog.CreateShortcut(f)
             except Exception:
                 continue
-            tp = os.path.normcase(os.path.normpath(s.TargetPath))
+            tp_raw = s.TargetPath or ""
+            tp = os.path.normcase(os.path.normpath(tp_raw)) if tp_raw else ""
+            base = os.path.basename(tp_raw).lower()
             if tp == os.path.normcase(os.path.normpath(NEW_TARGET)):
                 already.append(f)
-            elif tp == os.path.normcase(os.path.normpath(OLD_TARGET)):
+            elif tp == os.path.normcase(os.path.normpath(OLD_TARGET)) or base == "workbuddy-app.exe":
+                # launcher, or a stale WorkBuddy-app.exe path from an older versions\<ver> dir
                 to_patch.append(f)
             elif "workbuddy" in os.path.basename(f).lower():
                 others.append((f, s.TargetPath))
@@ -107,6 +110,18 @@ def restore():
         if not os.path.isdir(os.path.dirname(key)):
             continue
         shutil.copy2(bak, key)
+        try:
+            s = prog.CreateShortcut(key)
+            if not os.path.exists(s.TargetPath or ""):
+                # original target was a WorkBuddy-app.exe of a now-removed version -> point to launcher
+                s.TargetPath = OLD_TARGET
+                s.WorkingDirectory = WB_ROOT
+                s.IconLocation = os.path.join(WB_ROOT, "WorkBuddy.exe") + ",0"
+                s.Save()
+                print("[lnk] restored (stale target -> launcher)", key)
+                continue
+        except Exception:
+            pass
         print("[lnk] restored", key)
     return 0
 

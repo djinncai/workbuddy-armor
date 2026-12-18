@@ -83,7 +83,7 @@ def stage_exe():
     if not os.path.exists(staged_exe) or os.path.getsize(staged_exe) != os.path.getsize(EXE):
         shutil.copy2(EXE, staged_exe)
     if "EnableEmbeddedAsarIntegrityValidation is Disabled" not in fuse_read(staged_exe):
-        out = _npx(["write", "--app", staged_exe, FUSE_ARG])
+        out = _npx(["--yes", "@electron/fuses", "write", "--app", staged_exe, FUSE_ARG])
         if "EnableEmbeddedAsarIntegrityValidation is Disabled" not in fuse_read(staged_exe):
             raise SystemExit("[FAIL] fuse write failed:\n" + out[-800:])
     out = fuse_read(staged_exe)

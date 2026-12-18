@@ -44,7 +44,7 @@ def _is_admin():
         return False
 
 
-def _shortcut_state(dirs):
+def _shortcut_state(dirs, ver=""):
     likes = []
     for d in dirs:
         if os.path.isdir(d):
@@ -54,7 +54,9 @@ def _shortcut_state(dirs):
     armed = 0
     for f in likes:
         b = open(f, "rb").read()
-        if b"WorkBuddy-app.exe" in b or "WorkBuddy-app.exe".encode("utf-16le") in b:
+        has_app = (b"WorkBuddy-app.exe" in b) or ("WorkBuddy-app.exe".encode("utf-16le") in b)
+        has_ver = (ver.encode() in b) or (ver.encode("utf-16le") in b) if ver else True
+        if has_app and has_ver:
             armed += 1
     return len(likes), armed
 
@@ -246,7 +248,7 @@ def main():
     pub = os.environ.get("PUBLIC", r"C:\Users\Public")
     dirs = [os.path.join(pub, "Desktop"), os.path.join(pd, "Microsoft", "Windows", "Start Menu", "Programs"),
             os.path.join(up, "Desktop"), os.path.join(ap, "Microsoft", "Windows", "Start Menu", "Programs")]
-    n, armed = _shortcut_state(dirs)
+    n, armed = _shortcut_state(dirs, E.VER)
     if n == 0:
         add("WARN", "Shortcuts", "no WorkBuddy.lnk found — repoint manually to WorkBuddy-app.exe after apply")
     elif armed == n:
