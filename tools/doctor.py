@@ -83,10 +83,10 @@ def main():
         a = Asar(E.ASAR)
         pkg = json.loads(a.read("package.json").decode("utf-8"))
         pkg_ver = pkg.get("version")
-        if pkg_ver == "5.13.1":
+        if pkg_ver in ("5.13.1", "5.13.2"):
             add("OK", "WorkBuddy version", f"{pkg_ver} (tested)")
         else:
-            add("WARN", "WorkBuddy version", f"{pkg_ver} != tested 5.13.1 (anchors will decide)")
+            add("WARN", "WorkBuddy version", f"{pkg_ver} != tested 5.13.1/5.13.2 (anchors will decide)")
     except Exception as ex:
         add("BLOCKER", "app.asar readable", str(ex))
         return finish()
