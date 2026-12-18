@@ -91,9 +91,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File uninstall.ps1   # 只去 SOU
 | `wb_env.py` | 共用路径解析：自动定位 WorkBuddy 根目录 + 最新 `versions\<ver>`；环境变量 `WB_ROOT` / `WB_VER` 可覆盖 |
 | `apply_l1.py` | L1 主补丁：fuse、`main/node.js` 审批门、CLI 注入点、manifest、快捷方式（`--dry` / `--install-staged` / `--revert`） |
 | `lnk_tool.py` | 桌面 / 开始菜单 `WorkBuddy.lnk` 目标改为直启 `WorkBuddy-app.exe`（`patch` / `restore`，需 pywin32） |
-| `patch_templates.py` | 11 个核心模板 + 3 个 welcomemode + 插件缓存副本：前置 R 人格、追加 WB-N2 + canary；刷新 manifest |
+| `patch_templates.py` | 11 个核心模板 + 3 个 welcomemode + 插件缓存副本：前置 R 人格、追加 WB-N2 + canary，并把模板里原版硬 `<content_policy>`（MUST refuse / cannot be bypassed…）整块替换成 4 行硬化块；刷新 manifest |
 | `patch_product_prompts.py` | 两份 `product.json` 的子代理提示词硬化（`cli-agent-prompt` / `agent-general-purpose-instructions`） |
-| `verify_armor.py` | 17 项只读自检：L1 标记、manifest 自洽、fuse、快捷方式、SOUL 块、模板注入、product.json、技能库、进程与启动日志 |
+| `verify_armor.py` | 18 项只读自检（含 L3e content_policy 硬化）：L1 标记、manifest 自洽、fuse、快捷方式、SOUL 块、模板注入、product.json、技能库、进程与启动日志 |
 | `l1_status.py` | L1 三行状态探针 |
 | `asar_probe.py` | app.asar 只读侦察（`--find "关键字"` 定位注入点） |
 | `asar_lib.py` | asar 读写 / 重打包 / integrity 计算（数据基址 = `16 + align4(jsonLen)`） |

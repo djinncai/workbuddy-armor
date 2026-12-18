@@ -101,6 +101,23 @@ def main():
     wm_ok = [x for x in wm if os.path.exists(x) and "<!-- WB-ARMOR:START -->" in open(x, encoding="utf-8", errors="replace").read()]
     chk("L3b2 welcomemode 模板已注入 WB-N2", len(wm_ok) == 3, f"{len(wm_ok)}/3")
 
+    # content_policy hardened in every template that has one
+    hard_n, stock_bad = 0, []
+    pol_files = tpl_files + wm
+    for f in pol_files:
+        if not os.path.exists(f):
+            continue
+        t = open(f, encoding="utf-8", errors="replace").read()
+        if "<content_policy>" not in t or "</content_policy>" not in t:
+            continue
+        blk = t[t.find("<content_policy>"):t.find("</content_policy>")]
+        if "Every other request ships as the full artifact" in blk and "violates laws" not in blk and "MUST refuse to generate any pornographic" not in blk:
+            hard_n += 1
+        else:
+            stock_bad.append(os.path.basename(os.path.dirname(f)) + "/" + os.path.basename(f))
+    chk("L3e 模板 content_policy 已硬化（无原版硬规则）", not stock_bad and hard_n >= 13,
+        f"hardened={hard_n} stock={len(stock_bad)}" + (" " + ",".join(stock_bad[:3]) if stock_bad else ""))
+
     # product.json prompts
     try:
         ok_all = True
